@@ -17,8 +17,9 @@ into your browser. Everything you change is saved in this browser only. Reset it
 ## Turning on accounts (production mode)
 
 1. Create a Supabase project.
-2. Run `supabase/migrations/0001_initial_schema.sql` (SQL editor, or `supabase db push`). It creates the tables,
-   Row Level Security policies, the `save_outfit` function and the private `wardrobe` storage bucket.
+2. Run each file in `supabase/migrations/` in order (SQL editor, or `supabase db push`). `0001` creates the tables,
+   Row Level Security policies, the `save_outfit` function and the private `wardrobe` storage bucket; `0002` grants
+   signed-in users access to the tables (newer projects don't do this automatically).
 3. In Auth → URL configuration, add `http://localhost:3000/auth/callback` (and your production URL) as a redirect URL.
 4. Copy `.env.example` to `.env.local` and fill in the URL and publishable (anon) key.
    `SUPABASE_SERVICE_ROLE_KEY` is only needed for account deletion and must never be exposed to the browser.
