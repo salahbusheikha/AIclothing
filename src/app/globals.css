@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+ * FitCheck design tokens.
+ * Editorial palette: warm off-white paper, near-black ink, one restrained accent.
+ * Change values here; components only reference the token names.
+ */
+:root {
+  --paper: #f7f4ef;
+  --paper-deep: #efeae2;
+  --paper-shade: #e6e0d6;
+  --ink: #171513;
+  --ink-soft: #3a3632;
+  --muted: #6e6962;
+  --faint: #a29c93;
+  --line: #ddd6cb;
+  --accent: #7a2e22;
+  --danger: #9b2c1f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-paper-shade: var(--paper-shade);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "kern";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Small-caps style label used across the app ("eyebrow"). */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Leave room for the iOS home indicator under the mobile navigation. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
