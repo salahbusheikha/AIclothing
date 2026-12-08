@@ -68,6 +68,6 @@ browser; `SupabaseRepository` stores it in Supabase. See `docs/03-architecture.m
 
 ## Status
 
-Phase 1 is functionally complete in demo mode and verified end to end in a browser. The Supabase code
-path is written and type-checked, and the migration has been tested in Postgres (PGlite), but it has
-**not yet been run against a live Supabase project**. No paid services are integrated.
+Phase 1 is functionally complete and verified end to end in demo mode and against a live Supabase project
+(sign-in, photo upload, saving looks). Account deletion needs `SUPABASE_SERVICE_ROLE_KEY` on the server and has not
+been tested live. No paid services are integrated.

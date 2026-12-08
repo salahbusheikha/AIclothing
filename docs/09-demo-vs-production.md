@@ -6,12 +6,12 @@ This page is the single source of truth for what works, what is demo-only, and w
 
 | Feature | Demo mode (no account) | Production (Supabase) |
 |---|---|---|
-| Browse wardrobe, filter, search | ✅ Works | ✅ Implemented · not yet tested against a live project |
-| Add / edit / delete / archive pieces | ✅ Works, saved in this browser | ✅ Implemented · not yet tested live |
-| Photo upload (compressed, EXIF stripped, thumbnail) | ✅ Works, photos stored in IndexedDB on this device | ✅ Implemented: private bucket, signed URLs · not yet tested live |
+| Browse wardrobe, filter, search | ✅ Works | ✅ Verified live |
+| Add / edit / delete / archive pieces | ✅ Works, saved in this browser | ✅ Verified live (add); edit/delete/archive not yet exercised live |
+| Photo upload (compressed, EXIF stripped, thumbnail) | ✅ Works, photos stored in IndexedDB on this device | ✅ Verified live: private bucket, signed URLs |
 | Outfit Studio (drag, resize/rotate, layers, arrange, undo/redo) | ✅ Works | ✅ Same code; saving goes through `save_outfit` |
-| Save / edit / duplicate / delete looks | ✅ Works | ✅ Implemented · `save_outfit` and RLS verified in Postgres (PGlite), not yet on Supabase |
-| Sign in (magic link) | — | ✅ Implemented · needs Supabase + email configured |
+| Save / edit / duplicate / delete looks | ✅ Works | ✅ Save verified live; RLS and `save_outfit` also tested in Postgres (PGlite) |
+| Sign in (magic link) | — | ✅ Verified live (Supabase built-in email; rate-limited) |
 | Export my data | ✅ JSON download | ✅ JSON with 7-day photo links |
 | Reset demo | ✅ Works | — |
 | Delete account | — | ✅ Implemented · needs `SUPABASE_SERVICE_ROLE_KEY` on the server |
